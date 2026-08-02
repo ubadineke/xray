@@ -1,0 +1,160 @@
+// CPMM + CLMM tables mirror docs.raydium.io/reference/error-codes (fetched 2026-08-02).
+// AMM v4 has no public error-code table on that page ("custom u32 codes, not
+// Anchor-style") — this list was derived by reading the actual 0-indexed
+// AmmError enum in raydium-amm's program/src/error.rs on GitHub, since
+// ProgramError::Custom(e as u32) means enum position IS the wire code.
+// Cross-verified live: a real failed AMM v4 swap tx returned Custom(30),
+// and this table's index 30 is ExceededSlippage — matches exactly.
+
+export interface ErrorEntry {
+  name: string;
+  message: string;
+}
+
+export const CPMM_ERRORS: Record<number, ErrorEntry> = {
+  6000: { name: "NotApproved", message: "Not approved" },
+  6001: { name: "InvalidOwner", message: "Input account owner is not the program address" },
+  6002: { name: "EmptySupply", message: "Input token account empty" },
+  6003: { name: "InvalidInput", message: "InvalidInput" },
+  6004: { name: "IncorrectLpMint", message: "Address of the provided lp token mint is incorrect" },
+  6005: { name: "ExceededSlippage", message: "Exceeds desired slippage limit" },
+  6006: { name: "ZeroTradingTokens", message: "Given pool token amount results in zero trading tokens" },
+  6007: { name: "NotSupportMint", message: "Not support token_2022 mint extension" },
+  6008: { name: "InvalidVault", message: "invaild vault" },
+  6009: { name: "InitLpAmountTooLess", message: "Init lp amount is too less" },
+  6010: { name: "TransferFeeCalculateNotMatch", message: "TransferFee calculate not match" },
+  6011: { name: "MathOverflow", message: "Math overflow" },
+  6012: { name: "InsufficientVault", message: "Insufficient vault" },
+  6013: { name: "InvalidFeeModel", message: "Invalid fee model" },
+  6014: { name: "NoFeeCollect", message: "Fee is zero" },
+};
+
+export const CLMM_ERRORS: Record<number, ErrorEntry> = {
+  6000: { name: "NotApproved", message: "Not approved" },
+  6001: { name: "InvalidUpdateConfigFlag", message: "invalid update amm config flag" },
+  6002: { name: "AccountLack", message: "Account lack" },
+  6003: { name: "ClosePositionErr", message: "Remove liquidity, collect fees owed and reward then you can close position account" },
+  6004: { name: "InvalidTickIndex", message: "Tick out of range" },
+  6005: { name: "TickInvalidOrder", message: "The lower tick must be below the upper tick" },
+  6006: { name: "TickLowerOverflow", message: "The tick must be greater, or equal to the minimum tick(-443636)" },
+  6007: { name: "TickUpperOverflow", message: "The tick must be lesser than, or equal to the maximum tick(443636)" },
+  6008: { name: "TickAndSpacingNotMatch", message: "tick % tick_spacing must be zero" },
+  6009: { name: "InvalidTickArray", message: "Invalid tick array account" },
+  6010: { name: "InvalidTickArrayBoundary", message: "Invalid tick array boundary" },
+  6011: { name: "SqrtPriceLimitOverflow", message: "Square root price limit overflow" },
+  6012: { name: "SqrtPriceX64", message: "sqrt_price_x64 out of range" },
+  6013: { name: "LiquiditySubValueErr", message: "Liquidity sub delta L must be smaller than before" },
+  6014: { name: "LiquidityAddValueErr", message: "Liquidity add delta L must be greater, or equal to before" },
+  6015: { name: "ForbidBothZeroForSupplyLiquidity", message: "Both token amount must not be zero while supply liquidity" },
+  6016: { name: "LiquidityInsufficient", message: "Liquidity insufficient" },
+  6017: { name: "PriceSlippageCheck", message: "Price slippage check" },
+  6018: { name: "TooLittleOutputReceived", message: "Too little output received" },
+  6019: { name: "TooMuchInputPaid", message: "Too much input paid" },
+  6020: { name: "ZeroAmountSpecified", message: "Swap special amount can not be zero" },
+  6021: { name: "InvalidInputPoolVault", message: "Input pool vault is invalid" },
+  6022: { name: "TooSmallInputOrOutputAmount", message: "Swap input or output amount is too small" },
+  6023: { name: "NotEnoughTickArrayAccount", message: "Not enough tick array account" },
+  6024: { name: "InvalidFirstTickArrayAccount", message: "Invalid first tick array account" },
+  6025: { name: "InvalidRewardIndex", message: "Invalid reward index" },
+  6026: { name: "FullRewardInfo", message: "The init reward token reach to the max" },
+  6027: { name: "RewardTokenAlreadyInUse", message: "The init reward token already in use" },
+  6028: { name: "ExceptRewardMint", message: "The reward tokens must contain one of pool vault mint except the last reward" },
+  6029: { name: "InvalidRewardInitParam", message: "Invalid reward init param" },
+  6030: { name: "InvalidRewardInputAccountNumber", message: "Invalid collect reward input account number" },
+  6031: { name: "InvalidRewardPeriod", message: "Invalid reward period" },
+  6032: { name: "NotApproveUpdateRewardEmissions", message: "Modification of emissions is allowed within 72 hours from the end of the previous cycle" },
+  6033: { name: "UnInitializedRewardInfo", message: "uninitialized reward info" },
+  6034: { name: "NotSupportMint", message: "Not support token_2022 mint extension" },
+  6035: { name: "MissingTickArrayBitmapExtensionAccount", message: "Missing tickarray bitmap extension account" },
+  6036: { name: "InsufficientLiquidityForDirection", message: "Insufficient liquidity for this direction" },
+  6037: { name: "MaxTokenOverflow", message: "Max token overflow" },
+  6038: { name: "CalculateOverflow", message: "Calculate overflow" },
+  6039: { name: "TransferFeeCalculateNotMatch", message: "TransferFee calculate not match" },
+  6040: { name: "OrderAlreadyFilled", message: "Order already fully filled, cannot modify" },
+  6041: { name: "InvalidOrderPhase", message: "Invalid order phase" },
+  6042: { name: "InvalidLimitOrderAmount", message: "Invalid limit order amount" },
+  6043: { name: "OrderPhaseSaturated", message: "Tick order phase saturated" },
+  6044: { name: "InvalidDynamicFeeConfigParams", message: "Invalid dynamic fee config params" },
+  6045: { name: "InvalidFeeOn", message: "Invalid fee on which token (must be 0, 1, or 2)" },
+  6046: { name: "ZeroSqrtPrice", message: "sqrt_price_x64 must be greater than 0" },
+  6047: { name: "ZeroLiquidity", message: "liquidity must be greater than 0" },
+  6048: { name: "MissingBaseFlag", message: "base_flag is required when liquidity is zero" },
+  6049: { name: "MissingMintAccount", message: "Mint account is required but not provided" },
+  6050: { name: "MissingTokenProgram2022", message: "Token-2022 program is required but not provided" },
+  // Found on-chain via `anchor idl fetch` but absent from docs and the
+  // GitHub IDL — real drift, not a guess (confirmed 2026-08-02).
+  6051: { name: "InvalidTickArrayBitmapExtensionAccount", message: "TickArrayBitmapExtension account does not belong to this pool" },
+};
+
+// Not Anchor-style — plain u32 codes via ProgramError::Custom(variant_index).
+// Derived from the 0-indexed AmmError enum order in raydium-amm's source.
+export const AMM_V4_ERRORS: Record<number, ErrorEntry> = {
+  0: { name: "AlreadyInUse", message: "Already in use." },
+  1: { name: "InvalidProgramAddress", message: "Invalid program address." },
+  2: { name: "ExpectedMint", message: "Expected mint." },
+  3: { name: "ExpectedAccount", message: "Expected account." },
+  4: { name: "InvalidCoinVault", message: "Invalid coin vault." },
+  5: { name: "InvalidPCVault", message: "Invalid PC vault." },
+  6: { name: "InvalidTokenLP", message: "Invalid token LP." },
+  7: { name: "InvalidDestTokenCoin", message: "Invalid destination token coin." },
+  8: { name: "InvalidDestTokenPC", message: "Invalid destination token PC." },
+  9: { name: "InvalidPoolMint", message: "Invalid pool mint." },
+  10: { name: "InvalidOpenOrders", message: "Invalid open orders." },
+  11: { name: "InvalidMarket", message: "Invalid market." },
+  12: { name: "InvalidMarketProgram", message: "Invalid market program." },
+  13: { name: "InvalidTargetOrders", message: "Invalid target orders." },
+  14: { name: "AccountNeedWriteable", message: "Account must be writable." },
+  15: { name: "AccountNeedReadOnly", message: "Account must be read-only." },
+  16: { name: "InvalidCoinMint", message: "Invalid coin mint." },
+  17: { name: "InvalidPCMint", message: "Invalid PC mint." },
+  18: { name: "InvalidOwner", message: "Invalid owner." },
+  19: { name: "InvalidSupply", message: "Invalid supply." },
+  20: { name: "InvalidDelegate", message: "Invalid delegate." },
+  21: { name: "InvalidSignAccount", message: "Invalid sign account." },
+  22: { name: "InvalidStatus", message: "Invalid status." },
+  23: { name: "InvalidInstruction", message: "Invalid instruction." },
+  24: { name: "WrongAccountsNumber", message: "Wrong accounts number." },
+  25: { name: "InvalidTargetAccountOwner", message: "Invalid target account owner." },
+  26: { name: "InvalidTargetOwner", message: "Invalid target owner." },
+  27: { name: "InvalidAmmAccountOwner", message: "Invalid AMM account owner." },
+  28: { name: "InvalidParamsSet", message: "Invalid parameter set." },
+  29: { name: "InvalidInput", message: "Invalid input." },
+  30: { name: "ExceededSlippage", message: "Exceeded desired slippage limit." },
+  31: { name: "CalculationExRateFailure", message: "Calculation exchange rate failed." },
+  32: { name: "CheckedSubOverflow", message: "Checked subtraction overflow." },
+  33: { name: "CheckedAddOverflow", message: "Checked addition overflow." },
+  34: { name: "CheckedMulOverflow", message: "Checked multiplication overflow." },
+  35: { name: "CheckedDivOverflow", message: "Checked division overflow." },
+  36: { name: "CheckedEmptyFunds", message: "Empty funds." },
+  37: { name: "CalcPnlError", message: "P&L calculation error." },
+  38: { name: "InvalidSplTokenProgram", message: "Invalid SPL token program." },
+  39: { name: "TakePnlError", message: "Take P&L error." },
+  40: { name: "InsufficientFunds", message: "Insufficient funds." },
+  41: { name: "ConversionFailure", message: "Conversion to u64 failed with overflow or underflow." },
+  42: { name: "InvalidUserToken", message: "User token input does not match AMM." },
+  43: { name: "InvalidSrmMint", message: "Invalid SRM mint." },
+  44: { name: "InvalidSrmToken", message: "Invalid SRM token." },
+  45: { name: "TooManyOpenOrders", message: "Too many open orders." },
+  46: { name: "OrderAtSlotIsPlaced", message: "Order at slot is already placed." },
+  47: { name: "InvalidSysProgramAddress", message: "Invalid system program address." },
+  48: { name: "InvalidFee", message: "Invalid fee." },
+  49: { name: "RepeatCreateAmm", message: "Repeat AMM creation for the market." },
+  50: { name: "NotAllowZeroLP", message: "Zero LP not allowed." },
+  51: { name: "InvalidCloseAuthority", message: "Token account has a close authority." },
+  52: { name: "InvalidFreezeAuthority", message: "Pool token mint has a freeze authority." },
+  53: { name: "InvalidReferPCMint", message: "Invalid referrer PC mint." },
+  54: { name: "InvalidConfigAccount", message: "Invalid configuration account." },
+  55: { name: "RepeatCreateConfigAccount", message: "Repeat configuration account creation." },
+  56: { name: "MarketLotSizeIsTooLarge", message: "Market lot size is too large." },
+  57: { name: "InitLpAmountTooLess", message: "Initial LP amount is too low." },
+  58: { name: "UnknownAmmError", message: "Unknown AMM error." },
+  59: { name: "NotAllowed", message: "Not allowed due to same mint." },
+};
+
+export function lookupError(
+  program: "AMM_V4" | "CPMM" | "CLMM",
+  code: number
+): ErrorEntry | null {
+  const table = program === "AMM_V4" ? AMM_V4_ERRORS : program === "CPMM" ? CPMM_ERRORS : CLMM_ERRORS;
+  return table[code] ?? null;
+}
